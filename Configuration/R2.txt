@@ -1,0 +1,91 @@
+!
+! Device: R2
+! Role: Edge Router
+! AS Number: 65001
+! Project: Enterprise Network Architecture
+!
+! Functions Implemented:
+! - OSPF Area 0
+! - iBGP with R1
+! - eBGP with ISP1 and ISP2
+! - NAT Overload (PAT)
+! - Default Route Origination
+! - Dual ISP Connectivity
+! - SSH Remote Management
+!
+
+hostname R2
+
+no ip domain lookup
+ip domain name DRPD.com
+ip cef
+no ipv6 cef
+
+ip ssh version 2
+
+interface Loopback0
+ ip address 2.2.2.2 255.255.255.255
+
+interface Ethernet0/0
+ description Link-to-ISP2
+ ip address 198.51.100.2 255.255.255.252
+ ip nat outside
+ ip virtual-reassembly in
+
+interface Ethernet0/1
+ description Link-to-ISP1
+ ip address 203.0.113.6 255.255.255.252
+ ip nat outside
+ ip virtual-reassembly in
+
+interface Ethernet0/2
+ description Link-to-Core
+ ip address 21.0.0.1 255.255.255.252
+ ip nat inside
+ ip virtual-reassembly in
+
+interface Ethernet0/3
+ description Link-to-Core
+ ip address 10.0.0.5 255.255.255.252
+ ip nat inside
+ ip virtual-reassembly in
+
+router ospf 100
+ router-id 2.2.2.2
+ redistribute bgp 65001 subnets
+ network 10.0.0.0 0.0.0.3 area 0
+ network 10.0.0.4 0.0.0.3 area 0
+ network 21.0.0.0 0.0.0.3 area 0
+ default-information originate
+
+router bgp 65001
+ bgp router-id 2.2.2.2
+ bgp log-neighbor-changes
+
+ network 10.0.0.4 mask 255.255.255.252
+ network 21.0.0.0 mask 255.255.255.252
+
+ redistribute ospf 100
+
+ neighbor 1.1.1.1 remote-as 65001
+ neighbor 1.1.1.1 description iBGP-R1
+ neighbor 1.1.1.1 update-source Loopback0
+ neighbor 1.1.1.1 next-hop-self
+
+ neighbor 198.51.100.1 remote-as 200
+ neighbor 203.0.113.5 remote-as 100
+
+ip nat inside source list NAT-INSIDE interface Ethernet0/1 overload
+
+ip route 0.0.0.0 0.0.0.0 198.51.100.1
+ip route 0.0.0.0 0.0.0.0 203.0.113.5
+
+ip access-list standard NAT-INSIDE
+ permit 10.0.0.0 0.255.255.255
+
+line con 0
+ logging synchronous
+
+line vty 0 4
+ login local
+ transport input ssh

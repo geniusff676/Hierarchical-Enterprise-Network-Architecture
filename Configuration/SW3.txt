@@ -1,0 +1,41 @@
+hostname Switch3
+
+ip cef
+no ipv6 cef
+
+spanning-tree mode pvst
+spanning-tree extend system-id
+
+vlan internal allocation policy ascending
+
+interface Ethernet0/0
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+
+interface Ethernet0/1
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+
+interface Ethernet0/2
+ switchport access vlan 50
+ switchport mode access
+
+interface Ethernet0/3
+ switchport access vlan 50
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+
+interface Ethernet1/0
+ switchport access vlan 50
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+
+ip forward-protocol nd
+
+no ip http server
+
+line con 0
+ logging synchronous
+
+line vty 0 4
+ login
