@@ -48,7 +48,7 @@ These technologies ensure high availability, automatic failover, optimized load 
 
 ## Network Topology
 
-![Network Topology Diagram](topology.png)
+![Network Topology Diagram](https://github.com/geniusff676/Hierarchical-Enterprise-Network-Architecture/blob/main/Topology.png)
 
 *Figure: Hierarchical three-tier enterprise network architecture showing core, distribution, and access layers with VLANs, security zones, and ISP connectivity.*
 
