@@ -60,13 +60,33 @@ This project includes **`project1.unl`** — the EVE-NG (Emulated Virtual Enviro
 
 ### How to Import:
 1. Open EVE-NG
-2. Import the `project1.unl` file
-3. Start the topology to simulate the entire enterprise network
-4. Configure and test network services as needed
+2. Go to **File → Import** and select `project1.unl`
+3. The topology will be loaded with all devices and connections
+4. Start nodes to begin the simulation
+5. Configure devices using SSH or console access
+6. Test connectivity and services
+
+### Device Configuration Files
+Each device configuration is documented in the `Configuration/` folder:
+- **ISP Routers**: BGP routing, NAT for internet connectivity
+- **Core Routers**: OSPF, HSRP for redundancy and failover
+- **Distribution Switches**: Inter-VLAN routing, VTP, EtherChannel
+- **Access Switches**: VLAN assignment, spanning tree, port security
+
+These configuration files serve as reference guides and can be applied to actual devices in the EVE-NG simulation.
 
 ---
 
-## Technologies Used
+## IP Addressing & VLAN Plan
+
+Refer to **`ipplan.md`** for the complete:
+- **VLAN allocations** and their purposes (IT, HR, Finance, Sales, Management, etc.)
+- **IP subnetting scheme** for each department
+- **Router interface assignments**
+- **Gateway and DHCP configurations**
+- **NAT translation rules** for internet connectivity
+
+---
 
 | Technology | Purpose |
 |-----------|---------|
@@ -81,11 +101,35 @@ This project includes **`project1.unl`** — the EVE-NG (Emulated Virtual Enviro
 
 ---
 
+## Project Structure
+
+```
+Hierarchical-Enterprise-Network-Architecture/
+├── Configuration/
+│   ├── ISP1.txt          # ISP 1 Router Configuration
+│   ├── ISP2.txt          # ISP 2 Router Configuration
+│   ├── R1.txt            # Core Router 1 Configuration
+│   ├── R2.txt            # Core Router 2 Configuration
+│   ├── MLS1.txt          # Multilayer Switch 1 Configuration
+│   ├── MLS2.txt          # Multilayer Switch 2 Configuration
+│   ├── SW3.txt           # Access Layer Switch Configuration
+│   └── SW1.txt           # Access Layer Switch Configuration
+├── project1.unl          # EVE-NG Topology File
+├── Topology.png          # Network Topology Diagram
+├── ipplan.md             # IP Addressing Plan
+└── README.md             # This documentation file
+```
+
 ## Project Files
 
-- `project1.unl` - EVE-NG topology file (import this into EVE-NG)
-- `README.md` - Project documentation
-- `Hierarchical-Enterprise-Network-Architecture/` - Detailed architecture files and configurations
+- **`project1.unl`** - EVE-NG topology file ready to import and simulate
+- **`Topology.png`** - Visual network topology diagram showing all layers, devices, and connections
+- **`ipplan.md`** - Complete IP addressing and VLAN allocation plan
+- **`Configuration/`** - Device-specific configuration files:
+  - **ISP Routers** (`ISP1.txt`, `ISP2.txt`) - External internet service provider configurations
+  - **Core Routers** (`R1.txt`, `R2.txt`) - High-availability core layer routing with HSRP
+  - **Multilayer Switches** (`MLS1.txt`, `MLS2.txt`) - Distribution layer with inter-VLAN routing
+  - **Access Switches** (`SW1.txt`, `SW3.txt`) - Access layer for end-user connectivity
 
 ---
 
